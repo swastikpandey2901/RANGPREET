@@ -1,0 +1,582 @@
+/* ═══════════════════════════════════════════════════════════
+   KALA MANDI — 3D AUCTION ROOM EXPERIENCE
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Room Container ── */
+.kala-room {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 70px);
+    min-height: 600px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    /* 3D wooden floor + stone walls */
+    background:
+        /* ceiling */
+        linear-gradient(to bottom, #1a0f05 0%, #3a1f08 18%, #5c3412 28%, #8B6343 30%),
+        /* floor boards */
+        repeating-linear-gradient(90deg,
+            transparent 0px, transparent 58px,
+            rgba(0,0,0,0.12) 58px, rgba(0,0,0,0.12) 60px
+        );
+    background-color: #8B6343;
+}
+
+/* Walls - perspective panels */
+.kala-room::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        /* left wall */
+        linear-gradient(to right, rgba(60,30,10,0.85) 0%, rgba(60,30,10,0) 30%),
+        /* right wall */
+        linear-gradient(to left, rgba(60,30,10,0.85) 0%, rgba(60,30,10,0) 30%),
+        /* top ambient */
+        linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 25%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Spotlight from ceiling */
+.kala-room::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 100%;
+    background: radial-gradient(ellipse 300px 500px at 50% 0%, rgba(255,220,150,0.18) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Floor perspective lines */
+.kala-room-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 35%;
+    background:
+        repeating-linear-gradient(90deg,
+            #6b4c2a 0px, #6b4c2a 118px,
+            #7a5a35 118px, #7a5a35 120px
+        ),
+        repeating-linear-gradient(0deg,
+            transparent 0px, transparent 38px,
+            rgba(0,0,0,0.15) 38px, rgba(0,0,0,0.15) 40px
+        );
+    background-color: #7a5a35;
+    z-index: 1;
+    transform: perspective(600px) rotateX(30deg);
+    transform-origin: bottom center;
+}
+
+/* ── Room header banner ── */
+.kala-room-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 14px 30px;
+    background: linear-gradient(to right, #1a0a02, #2d1207, #1a0a02);
+    border-bottom: 3px solid #d4af37;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 20;
+}
+
+.kala-room-title {
+    font-family: var(--font-heading-hi), serif;
+    color: #d4af37;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px rgba(212,175,55,0.6);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.kala-room-counter {
+    font-family: var(--font-body);
+    color: rgba(212,175,55,0.7);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+}
+
+.kala-room-live-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff4444;
+    box-shadow: 0 0 8px #ff4444;
+    animation: livePulse 1.4s ease-in-out infinite;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+@keyframes livePulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%       { transform: scale(1.3); opacity: 0.7; }
+}
+
+/* ── Stage (where artwork is displayed) ── */
+.kala-stage {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -20px;
+    cursor: pointer;
+}
+
+/* Artwork frame / canvas */
+.kala-artwork-frame {
+    position: relative;
+    width: clamp(200px, 30vw, 340px);
+    aspect-ratio: 3/4;
+    border: 14px solid #4a2c0a;
+    border-radius: 4px;
+    outline: 3px solid #d4af37;
+    outline-offset: 6px;
+    box-shadow:
+        0 0 0 9px #3a1f06,
+        0 20px 60px rgba(0,0,0,0.8),
+        0 0 80px rgba(212,175,55,0.12),
+        inset 0 0 30px rgba(0,0,0,0.4);
+    overflow: hidden;
+    transform: perspective(1200px) rotateY(0deg);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    background: #222;
+}
+
+.kala-artwork-frame:hover {
+    box-shadow:
+        0 0 0 9px #3a1f06,
+        0 30px 80px rgba(0,0,0,0.9),
+        0 0 120px rgba(212,175,55,0.25);
+    transform: perspective(1200px) rotateY(0deg) scale(1.02);
+}
+
+.kala-artwork-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.kala-artwork-frame:hover img {
+    transform: scale(1.04);
+}
+
+/* Spotlight cone on artwork */
+.kala-spotlight {
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 80px solid transparent;
+    border-right: 80px solid transparent;
+    border-top: 0px solid transparent;
+    filter: blur(0px);
+    pointer-events: none;
+}
+
+/* Click hint */
+.kala-click-hint {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    background: rgba(212,175,55,0.15);
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.72rem;
+    color: #d4af37;
+    letter-spacing: 1px;
+    backdrop-filter: blur(4px);
+    animation: hintBlink 2s ease-in-out infinite;
+}
+
+@keyframes hintBlink {
+    0%, 100% { opacity: 0.6; }
+    50%       { opacity: 1; }
+}
+
+/* Artwork bid badge */
+.kala-bid-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: linear-gradient(135deg, #C05A35, #8B3A20);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* ── Pedestal ── */
+.kala-pedestal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -2px;
+    position: relative;
+    z-index: 9;
+}
+
+.kala-pedestal-top {
+    width: clamp(220px, 33vw, 360px);
+    height: 18px;
+    background: linear-gradient(to right, #5a3515, #c8924e, #e8b470, #d4a05a, #c8924e, #5a3515);
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 -4px 10px rgba(0,0,0,0.4);
+}
+
+.kala-pedestal-plate {
+    width: clamp(180px, 25vw, 280px);
+    background: linear-gradient(to right, #3a1f06, #8B6343, #c8924e, #8B6343, #3a1f06);
+    padding: 8px 20px 6px;
+    text-align: center;
+    border-radius: 0;
+}
+
+.kala-pedestal-name {
+    font-family: var(--font-heading-hi), serif;
+    color: #f5e6c0;
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 240px;
+}
+
+.kala-pedestal-price {
+    color: #d4af37;
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+.kala-pedestal-stem {
+    width: clamp(40px, 5vw, 60px);
+    height: clamp(50px, 8vw, 80px);
+    background: linear-gradient(to right, #3a1f06, #8B6343, #c8924e, #8B6343, #3a1f06);
+}
+
+.kala-pedestal-base {
+    width: clamp(100px, 15vw, 160px);
+    height: 16px;
+    background: linear-gradient(to right, #3a1f06, #8B6343, #c8924e, #8B6343, #3a1f06);
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+/* ── Navigation Arrows ── */
+.kala-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 15;
+    width: clamp(60px, 8vw, 90px);
+    height: clamp(60px, 8vw, 90px);
+    border-radius: 50%;
+    border: 3px solid rgba(212,175,55,0.5);
+    background: radial-gradient(circle, rgba(60,30,10,0.9) 0%, rgba(30,10,2,0.95) 100%);
+    color: #d4af37;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.7), 0 0 0 1px rgba(212,175,55,0.2);
+    backdrop-filter: blur(4px);
+}
+
+.kala-nav-btn:hover {
+    border-color: #d4af37;
+    background: radial-gradient(circle, rgba(100,60,20,0.95) 0%, rgba(50,20,5,0.98) 100%);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.8), 0 0 25px rgba(212,175,55,0.3);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.kala-nav-btn:active { transform: translateY(-50%) scale(0.95); }
+.kala-nav-btn:disabled { opacity: 0.25; cursor: not-allowed; pointer-events: none; }
+
+.kala-nav-prev { left: clamp(10px, 3vw, 50px); }
+.kala-nav-next { right: clamp(10px, 3vw, 50px); }
+
+/* ── Slide animation ── */
+.kala-stage.slide-out-left {
+    animation: slideOutLeft 0.3s ease forwards;
+}
+.kala-stage.slide-out-right {
+    animation: slideOutRight 0.3s ease forwards;
+}
+.kala-stage.slide-in-left {
+    animation: slideInLeft 0.35s ease forwards;
+}
+.kala-stage.slide-in-right {
+    animation: slideInRight 0.35s ease forwards;
+}
+
+@keyframes slideOutLeft  { to { opacity:0; transform: translateX(-120%) scale(0.7) rotateY(25deg); } }
+@keyframes slideOutRight { to { opacity:0; transform: translateX(120%) scale(0.7) rotateY(-25deg); } }
+@keyframes slideInLeft   { from { opacity:0; transform: translateX(120%) scale(0.7) rotateY(-25deg); } to { opacity:1; transform: none; } }
+@keyframes slideInRight  { from { opacity:0; transform: translateX(-120%) scale(0.7) rotateY(25deg); } to { opacity:1; transform: none; } }
+
+/* ── Dot indicators ── */
+.kala-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 20;
+}
+
+.kala-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(212,175,55,0.3);
+    border: 1px solid rgba(212,175,55,0.5);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.kala-dot.active {
+    background: #d4af37;
+    box-shadow: 0 0 10px rgba(212,175,55,0.8);
+    transform: scale(1.3);
+}
+
+/* ── Empty State ── */
+.kala-empty {
+    text-align: center;
+    color: rgba(212,175,55,0.6);
+    z-index: 10;
+    padding: 40px;
+}
+
+.kala-empty i { font-size: 3rem; margin-bottom: 16px; display: block; }
+.kala-empty h3 { font-family: var(--font-heading-hi); font-size: 1.4rem; margin-bottom: 8px; }
+.kala-empty p  { font-size: 0.9rem; color: rgba(212,175,55,0.4); }
+
+/* ── Bidding Detail Modal (inside modal system) ── */
+.bid-detail-card {
+    max-width: 560px;
+    width: 100%;
+    background: linear-gradient(145deg, #1a0a02, #2d1207);
+    border: 2px solid #d4af37;
+    border-radius: 16px;
+    color: #f5e6c0;
+    overflow: hidden;
+}
+
+.bid-detail-hero {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    background: #111;
+}
+
+.bid-detail-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+}
+
+.bid-detail-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,10,2,1) 0%, transparent 60%);
+}
+
+.bid-detail-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: #C05A35;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 4px;
+    letter-spacing: 1.5px;
+}
+
+.bid-detail-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(212,175,55,0.4);
+    color: #d4af37;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    backdrop-filter: blur(4px);
+    transition: all 0.2s;
+}
+
+.bid-detail-close:hover { background: rgba(192,90,53,0.8); color: #fff; }
+
+.bid-detail-body {
+    padding: 20px 24px 24px;
+}
+
+.bid-detail-title {
+    font-family: var(--font-heading-hi), serif;
+    font-size: 1.5rem;
+    color: #d4af37;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.bid-detail-meta {
+    font-size: 0.82rem;
+    color: rgba(212,175,55,0.5);
+    margin-bottom: 18px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.bid-detail-meta span { display: flex; align-items: center; gap: 5px; }
+
+/* Price & timer row */
+.bid-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(212,175,55,0.07);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+}
+
+.bid-current-price-label { font-size: 0.72rem; color: rgba(212,175,55,0.5); letter-spacing: 1px; text-transform: uppercase; }
+.bid-current-price-value { font-size: 1.8rem; font-weight: 900; color: #d4af37; line-height: 1; }
+
+.bid-timer {
+    text-align: right;
+}
+
+.bid-timer-label { font-size: 0.68rem; color: rgba(212,175,55,0.5); letter-spacing: 1px; text-transform: uppercase; }
+.bid-timer-value { font-size: 1.1rem; font-weight: 800; color: #ff8c42; font-variant-numeric: tabular-nums; }
+
+/* Bid history */
+.bid-history-title {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(212,175,55,0.4);
+    margin-bottom: 8px;
+}
+
+.bid-history-list {
+    max-height: 120px;
+    overflow-y: auto;
+    margin-bottom: 18px;
+    scrollbar-width: thin;
+    scrollbar-color: #d4af37 transparent;
+}
+
+.bid-history-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(212,175,55,0.08);
+    color: rgba(245,230,192,0.75);
+}
+
+.bid-history-row.top-bid { color: #d4af37; font-weight: 700; }
+
+/* Input row */
+.bid-input-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.bid-input {
+    flex: 1;
+    background: rgba(212,175,55,0.05);
+    border: 1.5px solid rgba(212,175,55,0.3);
+    border-radius: 8px;
+    color: #f5e6c0;
+    padding: 12px 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.bid-input:focus { border-color: #d4af37; }
+.bid-input::placeholder { color: rgba(212,175,55,0.3); font-weight: 400; }
+
+.bid-submit-btn {
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #d4af37, #b8941f);
+    color: #1a0a02;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.bid-submit-btn:hover { background: linear-gradient(135deg, #e8c84a, #d4af37); transform: scale(1.03); }
+
+.bid-winner-banner {
+    background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.05));
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 8px;
+    padding: 14px 18px;
+    text-align: center;
+    color: #d4af37;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+}
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+    .kala-nav-prev { left: 6px; }
+    .kala-nav-next { right: 6px; }
+    .kala-room-title { font-size: 1rem; }
+    .kala-artwork-frame { border-width: 8px; outline-offset: 3px; }
+    .bid-detail-body { padding: 14px 16px 18px; }
+}

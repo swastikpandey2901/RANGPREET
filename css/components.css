@@ -1,0 +1,377 @@
+/* 
+    RANGप्रीत Component Styles
+    (Navbar, Buttons, Badges, Drawers, Modals)
+*/
+
+/* --- Typography Utilities --- */
+.logo {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: baseline;
+    cursor: pointer;
+}
+
+.logo-en {
+    font-family: var(--font-heading-en);
+}
+
+.logo-hi {
+    font-family: var(--font-heading-hi);
+    color: var(--primary);
+}
+
+/* --- Buttons --- */
+button {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.primary-btn {
+    background-color: #ffcc66; /* Match warli theme highlight */
+    color: #8c2a1c;
+    padding: 10px 24px;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.primary-btn:hover {
+    background-color: #ffd885;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 10px 24px;
+    border-radius: var(--radius-pill);
+}
+
+.secondary-btn:hover {
+    background-color: var(--primary-dim);
+}
+
+.action-btn {
+    background: transparent;
+    color: #ffffff; /* For dark navbar */
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.action-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Badges --- */
+.cart-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background-color: var(--primary);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 600;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Navbar (Warli Theme) --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background-color: #8c2a1c; /* Warli Geru/Maroon */
+    
+    /* Warli Village Moving SVG Background */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='80'%3E%3Cstyle%3E .w %7B stroke: rgba(255,255,255,0.22); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; %7D .f %7B fill: rgba(255,255,255,0.22); %7D %3C/style%3E%3C!-- Hut --%3E%3Cpolygon class='f' points='50,25 20,50 80,50'/%3E%3Crect class='w' x='30' y='50' width='40' height='25'/%3E%3Cpath class='w' d='M45,50 L45,75 M55,50 L55,75'/%3E%3C!-- Bird --%3E%3Cpath class='w' d='M20,15 Q25,10 30,15 Q35,10 40,15'/%3E%3C!-- Walker 1 --%3E%3Cpolygon class='f' points='120,48 113,35 127,35'/%3E%3Cpolygon class='f' points='120,48 113,61 127,61'/%3E%3Ccircle class='f' cx='120' cy='28' r='5'/%3E%3Cpath class='w' d='M113,35 L106,45 L112,50 M127,35 L135,25 M113,61 L108,72 M127,61 L132,72'/%3E%3C!-- Tree --%3E%3Cpath class='w' d='M190,75 L190,40 M190,55 L175,45 M190,65 L205,53 M190,48 L180,38 M190,42 L200,32'/%3E%3Ccircle class='f' cx='190' cy='35' r='8'/%3E%3Ccircle class='f' cx='175' cy='45' r='5'/%3E%3Ccircle class='f' cx='205' cy='53' r='5'/%3E%3Ccircle class='f' cx='180' cy='38' r='4'/%3E%3Ccircle class='f' cx='200' cy='32' r='4'/%3E%3C!-- Walker 2 (Carrying stick) --%3E%3Cpolygon class='f' points='270,50 263,37 277,37'/%3E%3Cpolygon class='f' points='270,50 263,63 277,63'/%3E%3Ccircle class='f' cx='270' cy='30' r='5'/%3E%3Cpath class='w' d='M263,37 L255,47 M277,37 L285,27 M263,63 L258,74 M277,63 L282,74'/%3E%3Cpath class='w' d='M240,43 L300,23'/%3E%3C!-- Small Child --%3E%3Cpolygon class='f' points='330,55 325,45 335,45'/%3E%3Cpolygon class='f' points='330,55 325,65 335,65'/%3E%3Ccircle class='f' cx='330' cy='40' r='4'/%3E%3Cpath class='w' d='M325,45 L320,53 M335,45 L340,53 M325,65 L322,74 M335,65 L338,74'/%3E%3C!-- Dog/Animal --%3E%3Cpath class='w' d='M360,65 L380,65 L380,55 L385,55 M360,65 L360,74 M365,65 L365,74 M375,65 L375,74 M380,65 L380,74 M360,60 L350,65'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: 0 center;
+    background-size: 400px 80px;
+    animation: warliWalk 25s linear infinite;
+    
+    border-bottom: 2px solid #6b1e13;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+@keyframes warliWalk {
+    from { background-position: 0 center; }
+    to { background-position: -400px center; }
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2; /* Keep above svg */
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+/* Update text colors to white/light for the dark red background */
+.nav-link {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #ffffff;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: #ffcc66; /* Golden underline */
+    transition: var(--transition-smooth);
+    border-radius: 2px;
+}
+
+.nav-link.active::after, .nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Language Toggle Button */
+.lang-toggle {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: var(--radius-pill);
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.lang-toggle:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.4);
+    color: #fff;
+}
+
+.lang-en-text.active, .lang-hi-text.active {
+    color: #ffcc66;
+    font-weight: 600;
+}
+
+/* --- Drawers (Right Side Slide-out) --- */
+.drawer {
+    position: fixed;
+    top: 0;
+    right: -450px; /* Hidden by default */
+    width: 450px;
+    height: 100vh;
+    background-color: var(--white);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.08);
+    z-index: 200;
+    transition: var(--transition-smooth);
+    overflow-y: auto;
+    border-top-left-radius: 24px;
+    border-bottom-left-radius: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.drawer.active {
+    right: 0;
+}
+
+.close-drawer {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: rgba(30, 30, 30, 0.05);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--text-main);
+    z-index: 210;
+}
+
+.close-drawer:hover {
+    background: rgba(30, 30, 30, 0.1);
+    transform: rotate(90deg);
+}
+
+.drawer-content {
+    padding: 40px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Modals (Center popups) --- */
+.modal-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 200;
+    transition: var(--transition-smooth);
+}
+
+.modal-container.active {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-card {
+    background-color: var(--bg-color);
+    padding: 40px;
+    border-radius: 24px;
+    /* Using slightly asymmetrical borders for organic feel */
+    border-radius: 24px 24px 24px 8px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    width: 450px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    border: 1px solid var(--border-light);
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0,0,0,0.05); /* slightly visible to make it obvious */
+    color: var(--text-muted);
+    font-size: 1.4rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    z-index: 999; /* Ensure it stays on top of everything */
+}
+
+.close-modal:hover {
+    background: rgba(30, 30, 30, 0.1);
+    color: var(--text-main);
+}
+
+/* --- Global Lightbox --- */
+.lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.lightbox-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+.lightbox-overlay img {
+    max-width: 95vw;
+    max-height: 95vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    cursor: default;
+}
+.lightbox-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: transparent;
+    color: #ff4d4d;
+    border: 2px solid #ff4d4d;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    z-index: 10000;
+}
+.lightbox-close:hover {
+    background: #ff4d4d;
+    color: #fff;
+    transform: rotate(90deg);
+}
+
+/* --- Admin Tabs --- */
+.filter-btn {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #666;
+    transition: all 0.2s;
+}
+.filter-btn:hover {
+    background: #f0f0f0;
+}
+.filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}

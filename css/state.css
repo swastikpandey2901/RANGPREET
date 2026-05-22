@@ -1,0 +1,191 @@
+/* state.css - Styles for the standalone State Explorer page */
+
+.bg-ivory { 
+    background-color: var(--surface-light, #FAF9F6); 
+    min-height: 100vh;
+}
+
+.state-container { 
+    padding: 120px 40px 80px 40px; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+
+.state-header { 
+    text-align: center; 
+    margin-bottom: 60px; 
+}
+
+.state-header h1 { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 3.8rem; 
+    color: var(--text-main, #2C2C2C); 
+    margin-bottom: 10px; 
+}
+
+.highlight { 
+    color: var(--primary, #C05A35); 
+    font-style: italic; 
+}
+
+.state-subtitle { 
+    font-family: 'Inter', sans-serif; 
+    font-size: 1.2rem; 
+    color: var(--text-light, #5C5C5C); 
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.state-content { 
+    display: flex; 
+    gap: 60px; 
+    align-items: flex-start; 
+}
+
+/* Map Display */
+.state-visual { 
+    flex: 1; 
+    position: sticky; 
+    top: 100px; 
+}
+
+.map-frame {
+    background: white; 
+    border-radius: 20px; 
+    padding: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06); 
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.map-frame:hover { 
+    transform: translateY(-8px); 
+    box-shadow: 0 25px 50px rgba(0,0,0,0.1); 
+}
+
+.detailed-map-img { 
+    width: 100%; 
+    height: auto; 
+    border-radius: 12px; 
+    display: block; 
+    object-fit: cover; 
+}
+
+.detailed-map-img.error-img { 
+    min-height: 400px; 
+    background: #EEDCD0; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    color: #C05A35; 
+    font-size: 1.2rem; 
+    text-align: center;
+    padding: 40px;
+    font-style: italic;
+}
+
+/* Details Section */
+.state-info { 
+    flex: 1.2; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 40px; 
+}
+
+.info-section h2 { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 2rem; 
+    color: var(--text-main, #2C2C2C); 
+    margin-bottom: 24px; 
+    display: flex; 
+    align-items: center; 
+    gap: 12px;
+}
+
+.info-section h2 i { 
+    color: var(--primary, #C05A35); 
+    font-size: 2.2rem; 
+}
+
+/* Art Forms List */
+.styled-list { 
+    list-style: none; 
+    padding: 0; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 16px; 
+}
+
+.styled-list li {
+    background: white; 
+    padding: 16px 24px; 
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif; 
+    font-size: 1.1rem; 
+    color: var(--text-main, #2C2C2C);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03); 
+    border-left: 4px solid var(--primary, #C05A35);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex;
+    align-items: center;
+}
+
+.styled-list li::before {
+    content: '•';
+    color: var(--primary, #C05A35);
+    font-size: 2rem;
+    line-height: 0;
+    margin-right: 12px;
+}
+
+.styled-list li:hover { 
+    transform: translateX(8px); 
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06); 
+    background: #FFF7F2;
+}
+
+/* Districts Grid */
+.districts-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); 
+    gap: 16px; 
+}
+
+.district-card { 
+    background: white; 
+    padding: 16px 12px; 
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif; 
+    font-size: 0.95rem; 
+    color: var(--text-light, #5C5C5C);
+    text-align: center; 
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    cursor: default;
+}
+
+.district-card:hover { 
+    background: var(--primary, #C05A35); 
+    color: white;
+    border-color: var(--primary, #C05A35); 
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(192, 90, 53, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .state-content { 
+        flex-direction: column; 
+    }
+    .state-visual { 
+        position: static; 
+        width: 100%; 
+    }
+    .state-header h1 { 
+        font-size: 2.5rem; 
+    }
+    .state-container {
+        padding: 100px 20px 40px 20px;
+    }
+}

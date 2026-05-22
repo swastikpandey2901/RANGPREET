@@ -1,0 +1,469 @@
+/* 
+    RANGप्रीत — Premium Dashboard Architecture
+    Twitter/Etsy Hybrid Layout, 8px Grid System, Glassmorphic
+*/
+
+:root {
+    --dash-bg: #FDFBF7;
+    --wood-surface: linear-gradient(to right, rgba(210, 166, 121, 0.85), rgba(189, 137, 90, 0.85)), url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+    --card-surface: var(--wood-surface);
+    --card-border: rgba(139, 69, 19, 0.3); /* Dark brown wood border */
+    --glow-orange: rgba(249, 115, 22, 0.4);
+    --glow-green: rgba(34, 197, 94, 0.4);
+    --glow-blue: rgba(59, 130, 246, 0.4);
+    --transition-bouncy: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+}
+
+.dashboard-section {
+    display: none;
+    width: 100%;
+    background: transparent;
+    min-height: 100vh;
+    padding-bottom: 80px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.dashboard-section.active {
+    display: block;
+    animation: dashboardFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dashboardFadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* ── 1. COVER BANNER (Parallax + Grain) ── */
+.dash-cover-banner {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    /* Indian Art Background (Pichwai / Rajasthan) */
+    background-image: url('../map/rajasthan.jpeg'); 
+    background-attachment: fixed; /* Parallax effect */
+    background-size: cover;
+    background-position: center 20%;
+}
+
+.dash-cover-banner::after {
+    /* Subtle Grain Texture Overlay */
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+
+
+.dash-cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--dash-bg) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.5) 100%);
+    pointer-events: none;
+}
+
+.edit-cover-btn {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 5;
+    transition: all 0.3s ease;
+}
+.edit-cover-btn:hover { background: rgba(255, 255, 255, 0.3); border-color: rgba(255,255,255,0.5); }
+
+/* ── 2. MAIN LAYOUT (2 Columns) ── */
+.dash-layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: var(--space-4);
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--space-3);
+    position: relative;
+    align-items: start;
+    margin-top: -100px; /* Pulls layout UP over the banner */
+    z-index: 10;
+}
+
+/* ── 3. PROFILE CARD SIDEBAR ── */
+.dash-sidebar {
+    position: sticky;
+    top: 120px; /* Sticks when scrolling feed */
+}
+
+.dash-profile-card {
+    background: var(--card-surface);
+    border-radius: 20px;
+    padding: var(--space-3);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 20px 40px rgba(139, 69, 19, 0.15), 0 1px 3px rgba(0,0,0,0.05); /* Warmer wood shadow */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    transition: var(--transition-bouncy);
+}
+
+.dash-state-map {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--white);
+    background-image: url('../assets/mandala_watermark.png');
+    background-size: cover;
+    background-position: center;
+    background-color: var(--white);
+    box-shadow: 0 8px 20px rgba(139, 69, 19, 0.15);
+    z-index: 10;
+    transition: all 0.4s ease;
+    cursor: default;
+}
+
+.dash-state-map:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 12px 25px rgba(139, 69, 19, 0.25);
+}
+
+.dash-profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.08), 0 0 0 1px rgba(255,255,255,0.8);
+}
+
+/* Avatar overlapping logic */
+.dash-avatar-wrapper {
+    position: relative;
+    margin-top: -80px; /* Pulls avatar OUT of the card */
+    margin-bottom: var(--space-2);
+}
+
+.artisan-avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid var(--white);
+    background: var(--white);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: transform 0.4s ease;
+}
+
+.dash-avatar-wrapper:hover .artisan-avatar {
+    transform: scale(1.05) rotate(3deg);
+}
+
+.verified-badge {
+    display: none; /* User requested removal */
+}
+
+.artisan-info h2 {
+    font-size: 1.8rem;
+    font-family: var(--font-heading-en);
+    font-weight: 800;
+    color: #111;
+    line-height: 1.2;
+}
+
+.bio-text {
+    font-size: 0.95rem;
+    color: #666;
+    margin-top: 4px;
+    margin-bottom: var(--space-2);
+}
+
+/* Info Tags */
+.dash-profile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    justify-content: center;
+    margin-bottom: var(--space-3);
+}
+
+.tag-chip {
+    background: rgba(0,0,0,0.04);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #444;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Micro Stats */
+.dash-micro-stats {
+    display: flex;
+    width: 100%;
+    justify-content: space-around;
+    padding: var(--space-2) 0;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    margin-bottom: var(--space-3);
+}
+
+.m-stat {
+    display: flex;
+    flex-direction: column;
+    color: #444; /* Darker text for wood bg */
+}
+
+.m-val { font-size: 1.2rem; font-weight: 800; color: #2E1503; } /* Deep wood brown */
+.m-lbl { font-size: 0.75rem; font-weight: 700; color: #5C3A21; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Actions */
+.dash-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    width: 100%;
+}
+
+.glass-btn, .glass-btn-blue, .glass-btn-hollow {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.glass-btn-blue {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 8px 20px rgba(182, 114, 51, 0.3);
+}
+
+.glass-btn-blue:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(182, 114, 51, 0.4); }
+
+.glass-btn-hollow {
+    background: rgba(255,255,255,0.4);
+    color: #2E1503;
+    border: 2px solid rgba(139, 69, 19, 0.3);
+}
+.glass-btn-hollow:hover { background: rgba(255,255,255,0.7); }
+
+.premium-btn {
+    background: linear-gradient(135deg, #d4af37, #f3e5ab);
+    color: #000;
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+}
+
+/* ── 4. STAT CARDS (Interactive Sparks) ── */
+.dash-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    margin-top: 100px; /* Align to profile box */
+}
+
+.dash-stat-card {
+    background: var(--card-surface);
+    border-radius: 20px;
+    padding: var(--space-3);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(139, 69, 19, 0.1);
+    border: 1px solid var(--card-border);
+    transition: var(--transition-bouncy);
+    cursor: default;
+}
+
+.dash-stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+}
+
+.dash-stat-card .stat-icon {
+    width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 14px;
+    font-size: 24px;
+    margin-bottom: var(--space-2);
+}
+
+.dash-stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+    font-family: var(--font-heading-en);
+    color: #2E1503;
+}
+
+.dash-stat-card .stat-label { font-size: 0.85rem; font-weight: 700; color: #5C3A21; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Color Themes for Stats */
+.spark-blue .stat-icon { background: rgba(59, 130, 246, 0.1); color: #3B82F6; }
+.spark-blue:hover { border-color: rgba(59, 130, 246, 0.3); }
+
+.spark-green .stat-icon { background: rgba(34, 197, 94, 0.1); color: #22C55E; }
+.spark-green:hover { border-color: rgba(34, 197, 94, 0.3); }
+
+.spark-orange .stat-icon { background: rgba(249, 115, 22, 0.1); color: #F97316; }
+.spark-orange:hover { border-color: rgba(249, 115, 22, 0.3); }
+
+
+/* ── 5. FEED / TABS ── */
+.dash-tabs {
+    display: flex;
+    gap: var(--space-1);
+    margin-bottom: var(--space-3);
+    border-bottom: 2px solid rgba(0,0,0,0.05);
+    padding-bottom: var(--space-1);
+}
+
+.dash-tab {
+    background: transparent;
+    border: none;
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #666;
+    cursor: pointer;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.dash-tab:hover { background: rgba(0,0,0,0.04); color: #111; }
+.dash-tab.active { background: var(--white); color: #111; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.02); }
+
+.dash-tab-content { display: none; animation: fadeIn 0.3s ease; }
+.dash-tab-content.active { display: block; }
+
+/* ── 6. FEED PANELS ── */
+.dash-panel {
+    background: var(--card-surface);
+    border-radius: 20px;
+    padding: var(--space-3);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 10px 30px rgba(139, 69, 19, 0.1);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-3);
+}
+
+.panel-header h3 {
+    font-family: var(--font-heading-en);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #2E1503;
+}
+
+.icon-action-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.05);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    transition: transform 0.2s;
+}
+.icon-action-btn:hover { transform: scale(1.1); box-shadow: 0 6px 15px rgba(0,0,0,0.05); }
+
+/* List Items (Instagram/Etsy Hybrid Cards) */
+.order-list { display: flex; flex-direction: column; gap: var(--space-2); }
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.3);
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 4px 15px rgba(139, 69, 19, 0.05);
+    transition: var(--transition-bouncy);
+    cursor: pointer;
+}
+
+.order-item:hover {
+    background: var(--white);
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border-color: rgba(0,0,0,0.05);
+}
+
+.order-product { display: flex; align-items: center; gap: 16px; width: 100%; }
+
+.order-img {
+    width: 64px; height: 64px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Micro Animations for loading */
+.skeleton-loader {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 8px;
+}
+.loader-title { width: 150px; height: 24px; }
+.loader-line { width: 100px; height: 16px; }
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 900px) {
+    .dash-layout {
+        grid-template-columns: 1fr;
+        margin-top: -60px;
+        gap: var(--space-3);
+    }
+    
+    .dash-stats-grid { grid-template-columns: 1fr; margin-top: 0; }
+    .dash-tabs { overflow-x: auto; padding-bottom: 4px; white-space: nowrap; }
+    .dash-tabs::-webkit-scrollbar { display: none; }
+}
+
+

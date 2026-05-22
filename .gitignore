@@ -1,0 +1,12 @@
+# Keep the raw API key file out of git permanently
+js/api-config.js
+
+# Local test scripts (may contain secrets)
+test_groq.js
+
+# Environment variables
+.env
+.env.local
+
+# Node modules if added later
+node_modules/

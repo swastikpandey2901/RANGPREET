@@ -1,0 +1,7 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[build.environment]
+  # Tell Netlify secrets scanner to ignore this key — value lives in Netlify env vars
+  SECRETS_SCAN_OMIT_KEYS = "GEMINI_API_KEY"

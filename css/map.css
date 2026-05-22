@@ -1,0 +1,173 @@
+/* 
+    RANGप्रीत Map Styles
+*/
+.map-section {
+    position: relative;
+    width: 100vw;
+    height: 250vh; /* Extremely tall for long scrolling */
+    min-height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 40px;
+}
+
+.map-container {
+    width: 100vw;
+    height: calc(100vh - 80px); /* Fill the rest of the screen */
+    position: sticky;
+    top: 80px; /* Sticks right below the navbar */
+    padding-bottom: 20px;
+    margin-top: 0px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.map-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    color: var(--primary);
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--primary-dim);
+    border-top: 3px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Royal Map Headline Frame */
+.royal-title-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.ornament-left, .ornament-right {
+    width: 120px;
+    height: 60px;
+    background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 50" stroke="%23C05A35" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M100,25 C80,25 70,5 40,25 C20,38 10,25 15,15 C20,5 25,10 25,15" stroke-width="2.5" stroke-linecap="round" /><path d="M60,25 C50,45 30,35 25,25" stroke-width="2.5" stroke-linecap="round" /><circle cx="25" cy="15" r="2.5" fill="%23C05A35" /><path d="M70,15 C65,10 55,10 50,15" stroke-width="2" stroke-linecap="round" /></svg>');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.8;
+}
+
+.ornament-right {
+    transform: scaleX(-1);
+}
+
+.title-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sub-headline {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--text-muted);
+    margin-bottom: -15px;
+    z-index: 1;
+}
+
+.map-headline {
+    position: relative;
+    font-family: var(--font-heading-en);
+    font-size: 4rem;
+    color: var(--primary);
+    z-index: 10;
+    text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.8);
+    pointer-events: auto;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    line-height: 1.2;
+    cursor: default;
+}
+
+body.lang-hi .map-headline {
+    font-family: var(--font-heading-hi);
+    font-size: 4.5rem;
+}
+
+.diamond-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 80%;
+}
+
+.diamond-divider span {
+    flex: 1;
+    height: 1px;
+    background: var(--primary);
+    opacity: 0.4;
+}
+
+.diamond-divider .diamond {
+    width: 6px;
+    height: 6px;
+    background: var(--primary);
+    transform: rotate(45deg);
+    opacity: 0.8;
+}
+
+/* The SVG Map styling */
+#mp-svg {
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    max-height: calc(100vh - 160px); /* Tightly bounds to the exact space left below title */
+    display: block;
+    margin: 0 auto;
+    overflow: visible; /* Prevents Scattered items from getting boxed off */
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.05));
+}
+
+.district-path {
+    fill: #EEDCD0;
+    stroke: var(--white);
+    stroke-width: 3.5;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.district-group:hover .district-path {
+    fill: var(--primary);
+    transform: translateY(-2px);
+    filter: drop-shadow(0 5px 15px rgba(192, 90, 53, 0.3));
+}
+
+.district-label {
+    fill: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+}
+
+.district-group:hover .district-label {
+    fill: var(--white);
+    font-weight: 600;
+}
+
+/* Map Tooltip */

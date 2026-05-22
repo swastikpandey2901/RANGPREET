@@ -1,0 +1,251 @@
+/* 
+    RANGप्रीत Design System & Global Styles
+    Main Colors:
+    - Cream Beige: #FDF8F5
+    - Terracotta: #C05A35
+    - Forest Green: #2E5A3E
+    - Charcoal: #1E1E1E
+*/
+
+:root {
+    --bg-color: #FDF8F5;
+    --primary: #C05A35;
+    --primary-light: #e0764e;
+    --primary-dim: rgba(192, 90, 53, 0.1);
+    --secondary: #2E5A3E;
+    --secondary-dim: rgba(46, 90, 62, 0.1);
+    --accent-blue: #6A869C;
+    --accent-blue-dim: rgba(106, 134, 156, 0.1);
+    --text-main: #1E1E1E;
+    --text-muted: #5A5A5A;
+    --border-light: rgba(30, 30, 30, 0.1);
+    --white: #FFFFFF;
+    
+    --font-heading-en: 'Playfair Display', serif;
+    --font-heading-hi: 'Noto Serif Devanagari', serif;
+    --font-body: 'Inter', sans-serif;
+    
+    --radius-soft: 12px;
+    --radius-pill: 100px;
+    --radius-organic: 16px 24px 20px 18px; /* For asymmetrical feel */
+    
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 10px 30px rgba(192, 90, 53, 0.15);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* We'll set the background image pattern dynamically from JS once generated */
+    background-image: url('../assets/mandala_watermark.png');
+    background-repeat: repeat;
+    background-size: 500px;
+}
+
+/* Typography Helpers */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+body.lang-en h1, body.lang-en h2, body.lang-en h3 {
+    font-family: var(--font-heading-en);
+}
+
+body.lang-hi h1, body.lang-hi h2, body.lang-hi h3 {
+    font-family: var(--font-heading-hi);
+}
+
+/* Base Layout Objects */
+main {
+    padding-top: 80px; /* Navbar height */
+    min-height: 100vh;
+}
+
+/* SPA Home Page Wrapper Router Toggles */
+#view-home, #view-explore, #view-live, #view-dashboard, #view-diwar, #view-zid, #view-admin {
+    display: none;
+    width: 100%;
+}
+
+#view-home.active, #view-explore.active, #view-live.active, #view-dashboard.active,
+#view-diwar.active, #view-zid.active, #view-admin.active {
+    display: block;
+}
+
+/* Desktop Only utility */
+@media (max-width: 768px) {
+    .desktop-only {
+        display: none !important;
+    }
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(30, 30, 30, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+}
+
+.overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* ── Notification Dropdown ── */
+.nav-notif-wrapper {
+    display: inline-flex;
+    align-items: center;
+}
+.notif-dropdown {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 320px;
+    background: var(--white);
+    border-radius: var(--radius-soft);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: 1px solid var(--border-light);
+    display: none;
+    flex-direction: column;
+    z-index: 200;
+    overflow: hidden;
+    animation: fadeIn 0.2s ease-out;
+}
+.notif-dropdown.active {
+    display: flex;
+}
+.notif-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--secondary-dim);
+    border-bottom: 1px solid var(--border-light);
+}
+.notif-body {
+    max-height: 350px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+.notif-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    gap: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-align: left;
+}
+.notif-item:hover {
+    background: rgba(0,0,0,0.02);
+}
+.notif-item.unread {
+    background: rgba(192, 90, 53, 0.05);
+}
+.notif-icon {
+    font-size: 1.4rem;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+.notif-content h4 {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    color: #111;
+}
+.notif-content p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+.notif-time {
+    font-size: 0.7rem;
+    color: #888;
+    margin-top: 4px;
+}
+
+/* --- UNIVERSAL MOBILE OVERRIDES --- */
+@media (max-width: 768px) {
+    /* Navbar Wrapping */
+    .navbar {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px 15px;
+    }
+    .logo {
+        flex: 1 1 50%;
+        margin-bottom: 10px;
+    }
+    .nav-actions {
+        flex: 1 1 50%;
+        margin-bottom: 10px;
+    }
+    .nav-links {
+        display: flex !important;
+        flex: 1 1 100%;
+        justify-content: space-around !important;
+        overflow-x: auto;
+        padding-top: 10px;
+        border-top: 1px solid var(--border-light);
+    }
+    .nav-link {
+        font-size: 0.9rem;
+        padding: 5px;
+    }
+    
+    /* Typography Scaling */
+    .hero-title {
+        font-size: 2.8rem !important;
+    }
+    .hero-tagline {
+        font-size: 1.2rem !important;
+    }
+    .map-headline {
+        font-size: 2.2rem !important;
+    }
+    .royal-title-container {
+        gap: 10px !important;
+    }
+    .ornament-left, .ornament-right {
+        width: 60px !important;
+        height: 30px !important;
+    }
+
+    /* Modals & Drawers */
+    .modal-card {
+        padding: 20px;
+        margin: 20px;
+    }
+    .drawer { /* Assuming drawers exist in components */
+        width: 100% !important; 
+    }
+
+    /* Structural Grids */
+    .explore-section, .dashboard-section {
+        padding: 20px 10px !important;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 15px !important;
+    }
+}

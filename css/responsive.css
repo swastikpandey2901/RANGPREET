@@ -1,0 +1,240 @@
+/* 
+    ═══════════════════════════════════════════════════════
+    RANGप्रीत — RESPONSIVE OVERRIDES v4
+    RULE: ALL overrides MUST be inside a media query.
+          Desktop (>768px) must be completely untouched.
+    ═══════════════════════════════════════════════════════
+*/
+
+/* NOTE: No global rules — all overrides are inside media queries.
+   This guarantees desktop layout is 100% untouched. */
+
+/* ════════════════════════════════════════════
+   TABLET + MOBILE  (up to 768px)
+════════════════════════════════════════════ */
+@media screen and (max-width: 768px) {
+
+    /* Prevent horizontal scroll on mobile only */
+    body { overflow-x: hidden; }
+
+    /* ── Navbar ── */
+    .navbar {
+        height: auto !important;
+        padding: 8px 12px !important;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    #navLogo { font-size: 1.4rem !important; flex: 1 1 auto; }
+    .nav-actions {
+        display: flex !important;
+        gap: 8px !important;
+        align-items: center !important;
+        flex: 0 0 auto;
+    }
+    .lang-toggle { font-size: 0.72rem !important; padding: 4px 8px !important; }
+    .action-btn  { padding: 4px !important; font-size: 1.1rem !important; }
+    #loginBtn    { font-size: 0.75rem !important; padding: 6px 10px !important; }
+
+    .nav-links {
+        display: flex !important;
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        order: 3;
+        overflow-x: auto !important;
+        padding: 6px 0 4px !important;
+        border-top: 1px solid var(--border-light) !important;
+        gap: 4px !important;
+        justify-content: flex-start !important;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-link {
+        font-size: 0.76rem !important;
+        padding: 4px 10px !important;
+        white-space: nowrap !important;
+        border-radius: 20px;
+    }
+    .nav-link.active {
+        background: var(--primary-dim);
+        border: 1px solid var(--primary);
+        color: var(--primary) !important;
+    }
+
+    /* ── Main padding — navbar is ~115px tall on mobile ── */
+    main { padding-top: 120px !important; }
+
+    /* ── Hero ── */
+    .hero-section {
+        text-align: center !important;
+        padding: 20px 16px 0 !important;
+        min-height: auto !important;
+        justify-content: flex-start !important;
+    }
+    .hero-title-group { text-align: center !important; }
+    .hero-title    { font-size: 2.5rem !important; margin-bottom: 8px !important; }
+    .hero-tagline  { font-size: 1rem !important; }
+    .hero-subtitle { font-size: 0.88rem !important; margin-bottom: 18px !important; }
+    .hero-actions  { flex-direction: column !important; gap: 10px !important; align-items: center !important; }
+    .hero-actions .btn-blue,
+    .hero-actions .btn-ghost {
+        width: 90% !important;
+        max-width: 300px !important;
+        justify-content: center !important;
+        padding: 12px 16px !important;
+    }
+    .scroll-down { display: none !important; }
+
+    /* ── Train — scale ENTIRE container as one unit so engine+wagons stay tight ── */
+    .art-train-wrapper {
+        height: 115px !important;
+        overflow: hidden !important;
+        margin-top: 10px !important;
+        position: relative !important;
+    }
+    .train-lampposts { display: none !important; }
+
+    /* Scale the whole container together — flex layout stays intact, no gaps */
+    .art-train-container {
+        --train-scale: 0.62;
+        transform-origin: bottom left !important;
+        /* bottom: 21px from parent stays as anchor; scale pulls visually from that corner */
+    }
+
+    /* Override any individual scaling from previous rules */
+    .train-engine { transform: none !important; }
+    .train-wagon  { transform: none !important; }
+
+    /* Nudge track to sit at the visual bottom of the scaled train */
+    .train-tracks { bottom: 12px !important; height: 5px !important; }
+
+    /* Reduce smoke for performance */
+    .smoke    { display: none !important; }
+    .smoke.s1 { display: block !important; }
+
+    /* ── Map — static assembled map on mobile, no scroll magic ── */
+    .map-section {
+        height: auto !important;
+        min-height: unset !important;
+        padding: 20px 0 30px !important;
+        width: 100% !important;
+    }
+    .map-container {
+        position: relative !important; /* No sticky on mobile — just flows */
+        top: unset !important;
+        height: auto !important;
+        width: 100% !important;
+        padding-bottom: 10px !important;
+    }
+    .royal-title-container { gap: 8px !important; margin-bottom: 4px !important; }
+    .ornament-left, .ornament-right { display: none !important; }
+    .map-headline  { font-size: 1.7rem !important; text-align: center !important; letter-spacing: 1px !important; }
+    .sub-headline  { font-size: 0.7rem !important; letter-spacing: 2px !important; }
+    /* SVG fills mobile screen cleanly */
+    #mp-svg {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important; /* Let it scale naturally to screen width */
+    }
+    .diamond-divider { width: 88% !important; }
+
+    /* ── Chatbot — robot hides when chat opens ── */
+    #kala-bandhu-avatar {
+        width: 68px !important;
+        height: 86px !important;
+        right: 8px !important;
+        bottom: 16px !important;
+    }
+    body.chat-open #kala-bandhu-avatar { display: none !important; }
+
+    /* Chat as bottom-sheet */
+    #kala-chat-window {
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        max-height: 85vh !important;
+        border-radius: 22px 22px 0 0 !important;
+        transform-origin: bottom center !important;
+    }
+    .scroll-top-roller  { border-radius: 22px 22px 0 0 !important; height: 26px !important; }
+    .scroll-bottom-roller { display: none !important; }
+    .scroll-body { min-height: 55vh !important; max-height: 68vh !important; }
+    .chat-input  { font-size: 16px !important; /* Prevent iOS auto-zoom */ }
+
+    /* ── Explore grid ── */
+    .explore-section { padding: 16px 10px !important; }
+    .explore-title   { font-size: 1.8rem !important; }
+    .filters-bar {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        padding-bottom: 6px !important;
+        gap: 8px !important;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .filters-bar::-webkit-scrollbar { display: none; }
+    .filter-pill { white-space: nowrap; flex-shrink: 0; }
+    .product-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
+    .product-img-container { height: 160px !important; }
+    .product-name  { font-size: 0.88rem !important; }
+    .product-info  { padding: 10px !important; }
+    .product-artisan { font-size: 0.75rem !important; }
+    .product-footer  { flex-direction: column !important; gap: 8px !important; }
+    .product-footer button { width: 100% !important; font-size: 0.75rem !important; padding: 8px !important; }
+
+    /* ── Modals & Drawers ── */
+    .modal-card { padding: 20px 14px !important; width: calc(100vw - 24px) !important; border-radius: 14px !important; }
+    .drawer { width: 100% !important; right: -100% !important; border-radius: 0 !important; }
+    .drawer.active { right: 0 !important; }
+    .drawer-content { padding: 24px 14px !important; }
+
+    /* ── Dashboard ── */
+    .dashboard-section { padding: 0 !important; overflow-x: hidden; width: 100%; }
+    .dash-layout { padding: 0 16px !important; max-width: 100%; box-sizing: border-box; }
+    .stats-grid { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+
+    /* ── Touch targets ── */
+    button, .filter-pill, .nav-link { min-height: 36px; }
+}
+
+/* ════════════════════════════════════════════
+   MOBILE ONLY  (up to 480px)
+════════════════════════════════════════════ */
+@media screen and (max-width: 480px) {
+    .hero-title { font-size: 2rem !important; }
+    .hero-tagline { font-size: 0.9rem !important; }
+
+    .art-train-wrapper { height: 90px !important; }
+    .art-train-container { --train-scale: 0.48; transform-origin: bottom left !important; }
+    .train-engine, .train-wagon { transform: none !important; }
+    .train-tracks { bottom: 8px !important; }
+
+    .product-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+    .stats-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ════════════════════════════════════════════
+   PERFORMANCE — GPU compositing (safe globally)
+   Only visual-hint properties, no layout changes
+════════════════════════════════════════════ */
+@media screen and (max-width: 768px) {
+    .art-train-container,
+    .product-card,
+    #kala-bandhu-avatar,
+    #kala-chat-window {
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .art-train-container,
+    .smoke, .wheel, .piston-rod {
+        animation: none !important;
+    }
+}

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RANGप्रीत - Authentic MP Artisans</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    
+    <!-- Sub-Module CSS -->
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/train.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="css/map.css">
+    <link rel="stylesheet" href="css/explore.css">
+    <link rel="stylesheet" href="css/diwar.css">
+    <link rel="stylesheet" href="css/zid.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <link rel="stylesheet" href="css/product-modal.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/kala-mandi.css">
+    <!-- RESPONSIVE OVERRIDES — must be LAST to win specificity -->
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Google Model Viewer for 3D GLB Support -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body class="lang-en">
+
+    <!-- Navbar -->
+    <nav class="navbar" style="justify-content: space-between;">
+        <!-- Left: Logo -->
+        <div class="logo" id="navLogo" style="flex: 1;">
+            <span class="logo-en" style="color:#ffffff">RANG</span><span class="logo-hi" style="color:#ffcc66">प्रीत</span>
+        </div>
+        
+        <!-- Center: Links -->
+        <div class="nav-links" style="flex: 2; justify-content: center;">
+            <a href="#" class="nav-link active t-nav-home" id="navHome" data-en="Home" data-hi="होम">Home</a>
+            <a href="#" class="nav-link t-nav-explore" id="navExplore" data-en="Khoj-e-Kala" data-hi="खोज-ए-कला">Khoj-e-Kala</a>
+            <a href="#" class="nav-link t-nav-live" id="navLive" data-en="Kala Mandi" data-hi="कला मंडी">Kala Mandi</a>
+            <a href="#" class="nav-link" id="navDiwar" data-en="Diwar-e-Kala" data-hi="दीवार-ए-कला">Diwar-e-Kala</a>
+            <a href="#" class="nav-link" id="navZid" data-en="Zid-e-Dil" data-hi="ज़िद-ए-दिल">Zid-e-Dil</a>
+        </div>
+
+        <!-- Right: Actions -->
+        <div class="nav-actions" style="flex: 1; justify-content: flex-end;">
+            <!-- Language Toggle -->
+            <button class="lang-toggle" id="langToggle">
+                <span class="lang-en-text active">EN</span>/<span class="lang-hi-text">हि</span>
+            </button>
+            
+            <!-- Notifications -->
+            <div class="nav-notif-wrapper" style="position: relative;">
+                <button class="action-btn" id="notifBtn" aria-label="Notifications" onclick="if(window.toggleNotifications) window.toggleNotifications()">
+                    <i class="ph ph-bell"></i>
+                    <span class="cart-badge" id="notifBadge" style="display:none; background: #D32F2F;">0</span>
+                </button>
+                <div class="notif-dropdown" id="notifDropdown">
+                    <div class="notif-header">
+                        <span style="font-weight:700; color:var(--primary);">Notifications</span>
+                        <a href="#" onclick="if(window.markAllNotifRead) window.markAllNotifRead()" style="font-size:0.75rem; color:var(--text-muted); text-decoration:none;">Mark all read</a>
+                    </div>
+                    <div class="notif-body" id="notifBody">
+                        <div style="padding:20px; text-align:center; color:var(--text-muted); font-size:0.85rem;">No new notifications</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cart -->
+            <button class="action-btn" id="cartBtn" aria-label="Cart">
+                <i class="ph ph-shopping-bag"></i>
+                <span class="cart-badge">0</span>
+            </button>
+            
+            <!-- Auth Login (Will change to Profile/Dashboard dynamically in JS) -->
+            <button class="primary-btn t-btn-login" id="loginBtn" style="background: var(--accent-blue);" data-en="Login" data-hi="लॉगिन" onclick="if(window.showAuthModal) window.showAuthModal()">Login</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="mainContent">
+
+        <!-- Section 0: Home & Map Wrapper -->
+        <div id="view-home" class="active">
+            <!-- Hero Sub-section -->
+            <section class="hero-section">
+            <div class="hero-title-group">
+                <h2 class="hero-title"><span class="title-en">RANG</span><span class="title-hi">प्रीत</span></h2>
+                <h3 class="hero-tagline" data-en="Every color of Hindustan blooms together" data-hi="हिंदुस्तान का हर रंग खिलेगा एक संग">Every color of Hindustan blooms together</h3>
+                <p class="hero-subtitle" data-en="Discover authentic handicrafts directly from the artisans of India" data-hi="भारत के कारीगरों से सीधे प्रामाणिक हस्तशिल्प खोजें">Discover authentic handicrafts directly from the artisans of India</p>
+            </div>
+
+            <!-- Art Express Train Section -->
+            <div class="art-train-wrapper">
+                <!-- Parallax Lampposts -->
+                <div class="train-lampposts">
+                    <div class="lamp-post"><div class="lamp-glass"></div><div class="lamp-glow"></div></div>
+                    <div class="lamp-post"><div class="lamp-glass"></div><div class="lamp-glow"></div></div>
+                    <div class="lamp-post"><div class="lamp-glass"></div><div class="lamp-glow"></div></div>
+                </div>
+                
+                <div class="art-train-container">
+                    <!-- Engine -->
+                    <div class="train-engine">
+                        <div class="engine-cowcatcher"></div>
+                        <div class="engine-chassis"></div>
+                        <div class="engine-boiler"></div>
+                        <div class="engine-chimney">
+                            <div class="smoke-particles">
+                                <div class="smoke s1"></div>
+                                <div class="smoke s2"></div>
+                                <div class="smoke s3"></div>
+                                <div class="smoke s4"></div>
+                                <div class="smoke s5"></div>
+                                <div class="smoke s6"></div>
+                                <div class="smoke s7"></div>
+                                <div class="smoke s8"></div>
+                            </div>
+                        </div>
+                        <div class="engine-cabin">
+                            <div class="cabin-roof"></div>
+                            <div class="cabin-window"></div>
+                        </div>
+                        <div class="train-wheels">
+                            <div class="wheel engine-wheel-small w1"><div class="spoke"></div><div class="spoke s2"></div></div>
+                            <div class="wheel engine-wheel-large w2"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div><div class="spoke s4"></div></div>
+                            <div class="wheel engine-wheel-large w3"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div><div class="spoke s4"></div></div>
+                            <div class="piston-rod"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="wagon-connector"></div>
+
+                    <!-- Wagon 1 -->
+                    <div class="train-wagon">
+                        <div class="wagon-roof"></div>
+                        <div class="wagon-body">
+                            <img src="map/madhyapradesh.jpeg" alt="Gond Art">
+                        </div>
+                        <div class="wagon-chassis"></div>
+                        <div class="train-wheels wagon-wheels">
+                            <div class="wheel wagon-wheel w-left"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                            <div class="wheel wagon-wheel w-right"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="wagon-connector"></div>
+                    
+                    <!-- Wagon 2 -->
+                    <div class="train-wagon">
+                        <div class="wagon-roof"></div>
+                        <div class="wagon-body">
+                            <img src="map/kerala.jpeg" alt="Kerala Murals">
+                        </div>
+                        <div class="wagon-chassis"></div>
+                        <div class="train-wheels wagon-wheels">
+                            <div class="wheel wagon-wheel w-left"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                            <div class="wheel wagon-wheel w-right"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="wagon-connector"></div>
+                    
+                    <!-- Wagon 3 -->
+                    <div class="train-wagon">
+                        <div class="wagon-roof"></div>
+                        <div class="wagon-body">
+                            <img src="map/rajasthan.jpeg" alt="Pichwai Art">
+                        </div>
+                        <div class="wagon-chassis"></div>
+                        <div class="train-wheels wagon-wheels">
+                            <div class="wheel wagon-wheel w-left"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                            <div class="wheel wagon-wheel w-right"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="wagon-connector"></div>
+
+                    <!-- Wagon 4 -->
+                    <div class="train-wagon">
+                        <div class="wagon-roof"></div>
+                        <div class="wagon-body">
+                            <img src="map/maharashtra.jpeg" alt="Warli Painting">
+                        </div>
+                        <div class="wagon-chassis"></div>
+                        <div class="train-wheels wagon-wheels">
+                            <div class="wheel wagon-wheel w-left"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                            <div class="wheel wagon-wheel w-right"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="wagon-connector"></div>
+
+                    <!-- Wagon 5 -->
+                    <div class="train-wagon">
+                        <div class="wagon-roof"></div>
+                        <div class="wagon-body">
+                            <img src="map/gujrat.jpeg" alt="Rogan Art">
+                        </div>
+                        <div class="wagon-chassis"></div>
+                        <div class="train-wheels wagon-wheels">
+                            <div class="wheel wagon-wheel w-left"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                            <div class="wheel wagon-wheel w-right"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="wagon-connector"></div>
+
+                    <!-- Wagon 6 -->
+                    <div class="train-wagon">
+                        <div class="wagon-roof"></div>
+                        <div class="wagon-body">
+                            <img src="map/tamil nadu.jpeg" alt="Tanjore Art">
+                        </div>
+                        <div class="wagon-chassis"></div>
+                        <div class="train-wheels wagon-wheels">
+                            <div class="wheel wagon-wheel w-left"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                            <div class="wheel wagon-wheel w-right"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="wagon-connector"></div>
+
+                    <!-- Wagon 7 -->
+                    <div class="train-wagon">
+                        <div class="wagon-roof"></div>
+                        <div class="wagon-body">
+                            <img src="map/bihar.jpeg" alt="Madhubani Art">
+                        </div>
+                        <div class="wagon-chassis"></div>
+                        <div class="train-wheels wagon-wheels">
+                            <div class="wheel wagon-wheel w-left"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                            <div class="wheel wagon-wheel w-right"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="wagon-connector"></div>
+
+                    <!-- Wagon 8 -->
+                    <div class="train-wagon">
+                        <div class="wagon-roof"></div>
+                        <div class="wagon-body">
+                            <img src="map/assam.jpeg" alt="Assamese Majuli">
+                        </div>
+                        <div class="wagon-chassis"></div>
+                        <div class="train-wheels wagon-wheels">
+                            <div class="wheel wagon-wheel w-left"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                            <div class="wheel wagon-wheel w-right"><div class="spoke"></div><div class="spoke s2"></div><div class="spoke s3"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="train-tracks"></div>
+            </div>
+        </section>
+
+            <!-- Interactive Map Sub-section -->
+            <section class="map-section" id="safar-map-anchor">
+                <div class="map-container" id="mp-map-container">
+                    <div class="royal-title-container">
+                        <div class="ornament-left"></div>
+                        <div class="title-content">
+                            <h1 class="map-headline t-legend-title" data-en="Safar-e-Hindustan" data-hi="सफर-ए-हिंदुस्तान">Safar-e-Hindustan</h1>
+                            <div class="diamond-divider">
+                                <span></span><div class="diamond"></div><span></span>
+                            </div>
+                        </div>
+                        <div class="ornament-right"></div>
+                    </div>
+                    <div class="map-loading">
+                        <div class="spinner"></div>
+                        <p class="t-loading-map" data-en="Unfolding Safar-e-Hindustan..." data-hi="सफर-ए-हिंदुस्तान खुल रहा है...">Unfolding Safar-e-Hindustan...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Section 2: Explore Grid -->
+        <section class="explore-section" id="view-explore">
+            <div class="explore-header">
+                <h1 class="explore-title" style="font-family: var(--font-heading-en);" data-en="Khoj-e-Kala" data-hi="खोज-ए-कला">Khoj-e-Kala</h1>
+                <p class="explore-subtitle" data-en="Authentic handicrafts directly from the artisans of India" data-hi="भारत के कारीगरों से सीधे प्रामाणिक हस्तशिल्प">Authentic handicrafts directly from the artisans of India</p>
+            </div>
+
+            <div class="universal-search-container">
+                <div class="search-input-wrapper">
+                    <i class="ph ph-magnifying-glass search-icon"></i>
+                    <input
+                        type="text"
+                        id="globalProductSearch"
+                        class="universal-search-input"
+                        placeholder="Search arts, artisans, states… or try 'decorate my room'"
+                        autocomplete="off"
+                        spellcheck="false"
+                    >
+                    <button class="search-clear-btn" id="searchClearBtn" title="Clear search">
+                        <i class="ph ph-x"></i>
+                    </button>
+                </div>
+                <div class="search-chips" id="searchChips">
+                    <button class="search-chip active" data-query="">All</button>
+                    <button class="search-chip" data-query="Gond Art">🌿 Gond Art</button>
+                    <button class="search-chip" data-query="Chanderi Silk">🧵 Chanderi</button>
+                    <button class="search-chip" data-query="Madhubani">🎨 Madhubani</button>
+                    <button class="search-chip" data-query="Bagh Print">🐯 Bagh Print</button>
+                    <button class="search-chip" data-query="decorate my room">🏠 Room Decor</button>
+                </div>
+            </div>
+            <div class="product-grid" id="exploreGrid"></div>
+        </section>
+
+        <!-- Section 2: Kala Mandi (Live Auctions) — 3D Room -->
+        <div id="view-live" class="explore-section" style="padding:0; overflow:hidden;"></div>
+
+        <!-- Section: Diwar-e-Kala -->
+        <div id="view-diwar" class="explore-section">
+            <div class="explore-header" style="text-align: center; margin-bottom: 50px;">
+                <h1 class="explore-title" style="color:var(--primary); font-family:var(--font-heading-hi); font-size: 3.5rem;" data-en="Diwar-e-Kala" data-hi="दीवार-ए-कला">
+                    दीवार-ए-कला
+                </h1>
+                <p class="explore-subtitle" data-en="Stories, heritage, and the soul of the artisans." data-hi="कहानियाँ, विरासत और कारीगरों की आत्मा।">
+                    Stories, heritage, and the soul of the artisans.
+                </p>
+                <div class="diamond-divider" style="justify-content:center; margin-top:20px;">
+                    <span></span><div class="diamond"></div><span></span>
+                </div>
+            </div>
+            <div class="diwar-grid" id="diwarGrid">
+                <!-- Blog cards fetch here -->
+                <div id="js-test-fallback" style="text-align:center; color:orange; padding:20px; font-weight:bold;">Initializing connection to Database...</div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="secondary-btn" onclick="if(window.fetchDiwarPosts) window.fetchDiwarPosts();" style="border: 1px solid var(--primary); color: var(--primary);">
+                    <i class="ph ph-arrows-clockwise"></i> Refresh Wall
+                </button>
+            </div>
+        </div>
+
+        <!-- Section: Zid-e-Dil -->
+        <div id="view-zid" class="explore-section">
+            <div class="explore-header" style="text-align: center; margin-bottom: 40px;">
+                <h1 class="explore-title" style="color:var(--primary); font-family:var(--font-heading-hi); font-size: 3.5rem;" data-en="Zid-e-Dil (Custom Orders)" data-hi="ज़िद-ए-दिल (कस्टम ऑर्डर)">
+                    ज़िद-ए-दिल
+                </h1>
+                <p class="explore-subtitle" data-en="Commission bespoke art directly from our master artisans." data-hi="हमारे मास्टर कारीगरों से सीधे कस्टम कला का आदेश दें।">
+                    Commission bespoke art directly from our master artisans.
+                </p>
+                <div class="diamond-divider" style="justify-content:center; margin-top:20px;">
+                    <span></span><div class="diamond"></div><span></span>
+                </div>
+            </div>
+            
+            <div style="max-width: 1400px; margin: 0 auto; padding: 0 20px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px; flex-wrap:wrap; gap:10px;">
+                    <h2 style="font-family: var(--font-heading-en); color: var(--text-main);" id="zidBoardTitle">Global Commission Board</h2>
+                    <div style="display:flex; gap:10px;">
+                        <button class="secondary-btn" id="btnMyZid" onclick="window.toggleZidView()" style="display:none;"><i class="ph ph-user"></i> My Items</button>
+                        <button class="btn-blue" id="btnRaiseZid" onclick="window.showRaiseZidModal()" style="display:none;"><i class="ph ph-plus"></i> Raise Request</button>
+                    </div>
+                </div>
+                <!-- Dynamic Grid for Zid requests -->
+                <div class="zid-grid" id="zidGrid"></div>
+            </div>
+        </div>
+
+        <!-- Section 3: Artisan/Buyer Dashboard -->
+        <section class="dashboard-section" id="view-dashboard">
+            <!-- 1. Cover Banner with Parallax and Grain -->
+            <div class="dash-cover-banner" id="dashCoverBanner">
+                <div class="dash-cover-overlay"></div>
+                <button class="edit-cover-btn" onclick="document.getElementById('coverImageInput').click()">
+                    <i class="ph-bold ph-camera"></i> Change Cover
+                </button>
+                <input type="file" id="coverImageInput" accept="image/*" style="display:none;" onchange="
+                    if(this.files && this.files[0]) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            document.getElementById('dashCoverBanner').style.backgroundImage = 'url(' + e.target.result + ')';
+                        };
+                        reader.readAsDataURL(this.files[0]);
+                    }
+                ">
+            </div>
+
+            <!-- Dashboard Layout Wrapper -->
+            <div class="dash-layout">
+                
+                <!-- 2. Floating Profile Card (Glassmorphism) -->
+                <aside class="dash-sidebar">
+                    <div class="dash-profile-card">
+                        <img src="map/india.png" class="dash-state-map" id="dashStateMap" alt="India" title="India">
+                        <div class="dash-avatar-wrapper">
+                            <img src="assets/artist_portrait.png" class="artisan-avatar" id="dashAvatar" alt="Artisan">
+                        </div>
+                        <div class="artisan-info">
+                            <h2 id="dashName" data-en="Smt. Geeta Bai" data-hi="श्रीमती गीता बाई">Smt. Geeta Bai</h2>
+                            <p id="dashBio" class="bio-text">Authentic Creator</p>
+                        </div>
+                        
+                        <div class="dash-profile-tags" id="dashLocationTags">
+                            <span class="tag-chip"><i class="ph-fill ph-map-pin"></i> India</span>
+                        </div>
+
+                        <div class="dash-micro-stats">
+                            <div class="m-stat"><span class="m-val" id="dashFollowers">0</span><span class="m-lbl">Followers</span></div>
+                            <div class="m-stat"><span class="m-val" id="dashMicroListings">0</span><span class="m-lbl">Listings</span></div>
+                            <div class="m-stat"><span class="m-val" id="dashMicroPosts">0</span><span class="m-lbl">Stories</span></div>
+                        </div>
+
+                        <div class="dash-actions">
+                            <button class="primary-btn premium-btn glass-btn" id="btnGoPremium" onclick="if(window.showPremiumUpgradeModal) window.showPremiumUpgradeModal()" style="display:none;"><i class="ph-fill ph-crown"></i> Unlock Actions</button>
+                            <button class="primary-btn glass-btn-blue" id="dashAddProdBtn" onclick="window.showAddProductModal()"><i class="ph ph-plus"></i> Upload Artwork</button>
+                            <button class="secondary-btn glass-btn-hollow" onclick="window.editProfileModal()"><i class="ph ph-pencil-simple"></i> Edit Profile</button>
+                            <button class="secondary-btn glass-btn-hollow" onclick="window.logout()" style="color:#d32f2f; border-color: rgba(211,47,47,0.2);"><i class="ph ph-sign-out"></i> Log Out</button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- 3. Main Feed -->
+                <main class="dash-main-feed" style="position:relative;">
+                    
+                    <!-- 3.1 Stat Cards (Interactive Insights) -->
+                    <div class="dash-stats-grid">
+                        <div class="dash-stat-card spark-blue">
+                            <div class="stat-icon"><i class="ph-fill ph-package"></i></div>
+                            <div class="stat-data">
+                                <div class="stat-value counter-num" id="dashStat1Val">0</div>
+                                <div class="stat-label" id="dashStat1Lbl" data-en="Active Listings" data-hi="सक्रिय लिस्टिंग">Active Listings</div>
+                            </div>
+                            <div class="stat-sparkle"></div>
+                        </div>
+                        <div class="dash-stat-card spark-green">
+                            <div class="stat-icon" id="dashStat2Icon"><i class="ph-fill ph-currency-inr"></i></div>
+                            <div class="stat-data">
+                                <div class="stat-value counter-num" id="dashStat2Val">₹0</div>
+                                <div class="stat-label" id="dashStat2Lbl" data-en="Revenue" data-hi="बिक्री">Est. Revenue</div>
+                            </div>
+                            <div class="stat-sparkle"></div>
+                        </div>
+                        <div class="dash-stat-card spark-orange">
+                            <div class="stat-icon" id="dashStat3Icon"><i class="ph-fill ph-gavel"></i></div>
+                            <div class="stat-data">
+                                <div class="stat-value counter-num" id="dashStat3Val">0</div>
+                                <div class="stat-label" id="dashStat3Lbl" data-en="Live Bids" data-hi="लाइव बोलियां">Live Bids</div>
+                            </div>
+                            <div class="stat-sparkle"></div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Tabbed Navigation (Modern Filter Chips) -->
+                    <div class="dash-tabs" id="dashTabs">
+                        <button class="dash-tab active" id="tabBtn1" onclick="window.switchDashTab('dash-tab-listings')" data-id="dash-tab-listings"><i class="ph-fill ph-storefront"></i> My Catalog</button>
+                        <button class="dash-tab" id="tabBtn2" onclick="window.switchDashTab('dash-tab-stories')" data-id="dash-tab-stories"><i class="ph-fill ph-article"></i> My Stories</button>
+                        <button class="dash-tab" id="tabBtn3" onclick="window.switchDashTab('dash-tab-orders')" data-id="dash-tab-orders"><i class="ph-fill ph-shopping-bag"></i> Custom Orders</button>
+                    </div>
+
+                    <!-- Feed Content Panels -->
+                    <div class="dash-tab-content active" id="dash-tab-listings">
+                        <div class="dash-panel">
+                            <div class="panel-header">
+                                <h3 data-en="Manage Catalog" data-hi="कैटलॉग">Manage Catalog</h3>
+                                <button class="icon-action-btn"><i class="ph-bold ph-sliders"></i></button>
+                            </div>
+                            <div class="order-list" id="dashMyListings">
+                                <!-- Loads items here -->
+                                <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                                    <div class="skeleton-loader loader-title" style="margin: 0 auto 10px;"></div>
+                                    <div class="skeleton-loader loader-line" style="margin: 0 auto;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash-tab-content" id="dash-tab-stories">
+                        <div class="dash-panel" id="myPostsPanel">
+                            <div class="panel-header">
+                                <h3>My Authentic Stories</h3>
+                                <button class="primary-btn glass-btn-blue" style="padding: 6px 12px; font-size: 0.8rem;" onclick="window.showAddDiwarModal()"><i class="ph-bold ph-plus"></i> Draft Story</button>
+                            </div>
+                            <div class="order-list" id="dashMyPosts">
+                                <span style="display:none;" id="dashPostCount"></span> <!-- Hidden hook for logic -->
+                                <!-- Loads items here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash-tab-content" id="dash-tab-orders">
+                        <div class="dash-panel" id="myZidPanel">
+                            <div class="panel-header">
+                                <h3 id="panelTitle3">Zid-e-Dil (Commissions)</h3>
+                            </div>
+                            <div class="order-list" id="dashMyZidList">
+                                <div style="text-align:center;padding:40px;color:rgba(0,0,0,0.4);">
+                                    <i class="ph-fill ph-paint-brush" style="font-size:3rem;margin-bottom:12px;"></i>
+                                    <p>View your active commissions via the <a href="#" onclick="window.switchView('view-zid'); window.openMyZidView();" style="color:var(--primary); font-weight:700; text-decoration:underline;">Zid-e-Dil Portal</a>.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </main>
+            </div>
+        </section>
+
+        <!-- Section: God Mode Admin -->
+        <div id="view-admin">
+            <div id="adminContainer">
+                <div style="text-align:center; padding:100px;">
+                    <i class="ph-duotone ph-circle-notch ph-spin" style="font-size:3rem; color:var(--primary);"></i>
+                    <p>Loading God Panel...</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Overlays & Modals -->
+    <div class="overlay" id="globalOverlay"></div>
+
+    <div class="drawer right-drawer" id="sideDrawer">
+        <button class="close-drawer" aria-label="Close" id="closeDrawerBtn"><i class="ph ph-x"></i></button>
+        <div class="drawer-content" id="drawerContent"></div>
+    </div>
+
+    <!-- Modals Container -->
+    <div class="modal-container" id="modalContainer"></div>
+
+    <!-- Kala Bandhu Chatbot -->
+    <div id="kala-bandhu-avatar" aria-label="Open Chat with Kala Bandhu">
+        <model-viewer 
+            id="kala-model"
+            src="friendly_sci-fi_robot_with_animations.glb"
+            camera-controls="false"
+            disable-zoom
+            disable-pan
+            autoplay
+            shadow-intensity="1"
+            environment-image="neutral"
+            exposure="1.2"
+            style="width: 100%; height: 100%; background-color: transparent;"
+        ></model-viewer>
+    </div>
+
+    <!-- Chat UI - Ancient Parchment Scroll -->
+    <div id="kala-chat-window">
+        <div class="scroll-top-roller"></div>
+        <div class="scroll-body">
+            <div class="scroll-title">
+                <span>Kala Bandhu</span>
+                <div>
+                    <button id="ttsToggleBtn" title="Mute/Unmute Bot Voice" style="background:transparent; border:none; cursor:pointer; color:var(--white); font-size:1.2rem; margin-right:10px;">
+                        <i class="ph-bold ph-speaker-high"></i>
+                    </button>
+                    <button class="close-chat-btn" id="closeChatBtn"><i class="ph ph-x"></i></button>
+                </div>
+            </div>
+            <div class="chat-history" id="chatHistory">
+                <!-- Messages injected here -->
+            </div>
+            <div class="chat-input-area" style="display:flex; align-items:center; gap:8px;">
+                <button id="voiceToggleBtn" title="Speak to Kala Bandhu" style="background:none; border:none; cursor:pointer; color:var(--primary); font-size:1.4rem; padding: 5px;">
+                    <i class="ph-bold ph-microphone"></i>
+                </button>
+                <input type="text" class="chat-input" id="chatInput" placeholder="Ask about Indian Art..." style="flex:1;">
+                <button class="send-btn" id="sendChatBtn"><i class="ph ph-paper-plane-right"></i></button>
+            </div>
+        </div>
+        <div class="scroll-bottom-roller"></div>
+    </div>
+
+    <!-- Global Image Lightbox -->
+    <div id="globalLightbox" class="lightbox-overlay" onclick="if(window.closeLightbox) window.closeLightbox()">
+        <button class="lightbox-close" onclick="if(window.closeLightbox) window.closeLightbox()">
+            <i class="ph-bold ph-x"></i>
+        </button>
+        <img id="lightboxImg" src="" alt="Full Screen Image" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/stateData.js"></script>
+    <script src="js/main.js" type="module"></script>
+</body>
+</html>

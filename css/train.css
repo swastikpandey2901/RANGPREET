@@ -1,0 +1,413 @@
+/* train.css */
+.art-train-wrapper {
+    width: 100vw;
+    height: 180px;
+    margin-top: 40px;
+    margin-bottom: 0px; 
+    /* overflow: hidden; Removed to prevent both wheels and smoke from being aggressively clipped */
+    position: relative;
+    background: transparent;
+    pointer-events: none; /* Allows user to click things behind the train */
+    z-index: 5; /* Ensures wheels overlay anything underneath safely */
+}
+
+.train-tracks {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 100vw;
+    height: 6px;
+    background: repeating-linear-gradient(
+        90deg,
+        #4A3B32,
+        #4A3B32 30px,
+        transparent 30px,
+        transparent 60px
+    );
+    border-top: 4px solid #2B2118;
+}
+
+.art-train-container {
+    --train-scale: 1;
+    width: max-content; /* Guarantees the container is exactly the train's width, eliminating idle time */
+    position: absolute;
+    bottom: 21px;
+    pointer-events: auto; /* Re-enable pointer events for just the train */
+    display: flex;
+    align-items: flex-end;
+    animation: drive-train 30s linear infinite; /* Faster loop speed */
+    padding-right: 20px;
+}
+
+/* Animations */
+@keyframes drive-train {
+    0% { transform: translateX(100vw) scale(var(--train-scale)); }
+    100% { transform: translateX(-100%) scale(var(--train-scale)); } /* Perfect reset timing */
+}
+
+@keyframes spin-wheel {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); } /* Trains move left, so wheels spin CCW */
+}
+
+@keyframes puff-smoke {
+    0% { opacity: 0; transform: scale(1) translate(0, 0); }
+    15% { opacity: 0.8; }
+    100% { opacity: 0; transform: scale(12) translate(100px, -30px); } /* Expands vastly into a billowing backwards cloud */
+}
+
+/* Engine Base */
+.train-engine {
+    height: 120px;
+    width: 180px;
+    position: relative;
+    z-index: 2;
+}
+
+.engine-boiler {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+    width: 90px;
+    height: 50px;
+    background: #E05F3E; /* Warm Red */
+    border: 3px solid #332B25;
+    border-radius: 30px 0 0 0;
+}
+
+.engine-cabin {
+    position: absolute;
+    bottom: 30px;
+    right: 15px;
+    width: 60px;
+    height: 80px;
+    background: #C44525;
+    border: 3px solid #332B25;
+    border-radius: 10px 10px 0 0;
+}
+
+.cabin-roof {
+    position: absolute;
+    top: -10px;
+    left: -5px;
+    width: 70px;
+    height: 10px;
+    background: #332B25;
+    border-radius: 5px;
+}
+
+.cabin-window {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 30px;
+    height: 30px;
+    background: #FFDDA1;
+    border: 3px solid #332B25;
+    border-radius: 5px 5px 0 0;
+}
+
+.engine-cowcatcher {
+    position: absolute;
+    bottom: 25px;
+    left: 5px;
+    width: 25px;
+    height: 25px;
+    background: #FFB03B;
+    border: 3px solid #332B25;
+    transform: rotate(45deg) skew(10deg, 10deg);
+    z-index: -1;
+}
+
+.engine-chassis {
+    position: absolute;
+    bottom: 20px;
+    left: 10px;
+    width: 160px;
+    height: 10px;
+    background: #332B25;
+    border-radius: 5px;
+}
+
+.engine-chimney {
+    position: absolute;
+    top: 0px; /* Connected to boiler top perfectly */
+    left: 30px;
+    width: 20px;
+    height: 40px;
+    background: #D95436; /* A slightly lighter red for contrast */
+    border: 3px solid #332B25;
+    border-radius: 5px 5px 0 0;
+    z-index: 2;
+}
+
+/* Smoke Particles */
+.smoke-particles {
+    position: absolute;
+    bottom: 30px; /* Perfectly aligned to erupt from the top rim of the chimney */
+    left: -10px;
+    width: 100px;
+    height: 100px;
+    pointer-events: none;
+    z-index: 3; /* Smoke sits visibly in front of the engine pipe */
+}
+
+.smoke {
+    position: absolute;
+    bottom: 0px;
+    left: 15px;
+    width: 25px;
+    height: 25px;
+    background: #EAEAEA;
+    border-radius: 50%;
+    opacity: 0;
+    filter: blur(2px);
+    box-shadow: inset -3px -3px 5px rgba(0,0,0,0.1);
+}
+
+/* Authentic varied grey steam trails */
+.smoke.s1 { animation: puff-smoke 4.0s linear infinite 0s; background: #F0F0F0; }
+.smoke.s2 { animation: puff-smoke 4.5s linear infinite 0.5s; left: 5px; background: #E0E0E0; }
+.smoke.s3 { animation: puff-smoke 4.8s linear infinite 1.0s; left: 25px; background: #D0D0D0; }
+.smoke.s4 { animation: puff-smoke 4.2s linear infinite 1.5s; left: 20px; background: #E8E8E8; }
+.smoke.s5 { animation: puff-smoke 5.0s linear infinite 2.0s; left: 10px; background: #F5F5F5; }
+.smoke.s6 { animation: puff-smoke 4.5s linear infinite 2.5s; left: 30px; background: #D8D8D8; }
+.smoke.s7 { animation: puff-smoke 4.8s linear infinite 3.0s; left: 0px; background: #EAEAEA; }
+.smoke.s8 { animation: puff-smoke 4.4s linear infinite 3.5s; left: 15px; background: #F8F8F8; }
+
+/* Wheels */
+.train-wheels {
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 40px;
+}
+
+.wheel {
+    position: absolute;
+    border: 5px solid #332B25;
+    border-radius: 50%;
+    background: #7B7B7B;
+    box-shadow: inset 0 0 0 4px #E7CA89;
+    animation: spin-wheel 1.5s linear infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Keeps spokes inside the wheel rim */
+}
+
+.spoke {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: #332B25;
+}
+.spoke.s2 { transform: rotate(45deg); }
+.spoke.s3 { transform: rotate(90deg); }
+.spoke.s4 { transform: rotate(135deg); }
+
+.engine-wheel-small {
+    width: 30px;
+    height: 30px;
+    bottom: 5px;
+    left: 20px;
+}
+.engine-wheel-large {
+    width: 45px;
+    height: 45px;
+    bottom: 0px;
+}
+.engine-wheel-large.w2 { left: 60px; }
+.engine-wheel-large.w3 { left: 115px; }
+
+/* Wagons */
+.wagon-connector {
+    width: 25px;
+    height: 6px;
+    background: #332B25;
+    margin-bottom: 24px;
+    border-radius: 4px;
+}
+
+.train-wagon {
+    height: 110px;
+    width: 160px;
+    position: relative;
+    margin-bottom: 0px;
+}
+
+.wagon-chassis {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 160px;
+    height: 10px;
+    background: #332B25;
+    border-radius: 5px;
+}
+
+.wagon-roof {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 170px;
+    height: 12px;
+    background: #C44525;
+    border: 3px solid #332B25;
+    border-radius: 6px;
+    z-index: 3;
+}
+
+.wagon-body {
+    position: absolute;
+    bottom: 30px;
+    left: 5px;
+    width: 150px;
+    height: 75px;
+    background: #EAE3D9;
+    border: 4px solid #8B5E34; /* Wooden framing */
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+}
+
+.wagon-body img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.train-wagon:hover .wagon-body img {
+    transform: scale(1.1);
+}
+
+.wagon-wheel {
+    width: 35px;
+    height: 35px;
+    bottom: 2px;
+}
+.wagon-wheel.w-left { left: 20px; }
+.wagon-wheel.w-right { left: 105px; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .art-train-wrapper {
+        height: 120px;
+        margin-top: 20px;
+    }
+    .art-train-container {
+        transform: scale(0.65);
+        bottom: -5px;
+        transform-origin: left bottom;
+    }
+}
+
+/* Background Lampposts */
+.train-lampposts {
+    position: absolute;
+    bottom: 20px; /* Align with tracks */
+    left: 0;
+    width: 100vw;
+    height: 160px;
+    display: flex;
+    justify-content: space-around; /* Distribute evenly across background */
+    align-items: flex-end;
+    z-index: 1; /* Beautifully stands behind the train */
+    padding-bottom: 2px;
+}
+
+.lamp-post {
+    position: relative;
+    width: 6px;
+    height: 155px; /* Taller */
+    background: #1A1510; /* Darker vintage wrought iron */
+    border-radius: 4px 4px 0 0;
+}
+
+/* Lamppost Base */
+.lamp-post::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -7px;
+    width: 20px;
+    height: 35px;
+    background: #1A1510;
+    border-radius: 4px 4px 0 0;
+    border-top: 2px solid #3B2A1E;
+}
+
+/* Lamppost Pole Top Hat */
+.lamp-post::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -4px;
+    width: 14px;
+    height: 8px;
+    background: #1A1510;
+    border-radius: 4px 4px 0 0;
+}
+
+/* The Hanging Glass Bulb */
+.lamp-glass {
+    position: absolute;
+    top: 30px;
+    left: -28px; /* Hangs off slightly further */
+    width: 22px;
+    height: 22px;
+    background: #FFF7D6;
+    border-radius: 50%;
+    border: 3px solid #1A1510;
+    z-index: 2;
+}
+
+/* The Bracket Connecting Bulb to Pole */
+.lamp-glass::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 14px;
+    width: 24px;
+    height: 5px;
+    background: #1A1510;
+    transform: rotate(-20deg);
+}
+
+/* The Bulb Hat / Cover */
+.lamp-glass::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: -5px;
+    width: 26px;
+    height: 8px;
+    background: #1A1510;
+    border-radius: 50px 50px 0 0;
+}
+
+/* The Warm Glow Effect */
+.lamp-glow {
+    position: absolute;
+    top: 25px;
+    left: -22px;
+    width: 18px;
+    height: 18px;
+    background: rgba(255, 230, 100, 0.4);
+    border-radius: 50%;
+    box-shadow: 0 0 25px 15px rgba(255, 230, 100, 0.4);
+    z-index: 1;
+    pointer-events: none;
+    animation: flicker-glow 3s infinite alternate;
+}
+
+@keyframes flicker-glow {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+}

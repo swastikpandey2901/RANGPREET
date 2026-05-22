@@ -1,0 +1,430 @@
+/* ═══════════════════════════════════════════════════════════
+   DIWAR-E-KALA — Social Feed Styles
+   Instagram-style cards, carousel, likes, comments, follow
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Feed Grid ── */
+.diwar-grid {
+    column-count: 3;
+    column-gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ── Cards ── */
+.diwar-card {
+    break-inside: avoid;
+    margin-bottom: 22px;
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    border: 1px solid var(--border-light);
+    border-bottom: 3px solid var(--primary);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+.diwar-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 32px rgba(0,0,0,0.12);
+}
+
+/* ── Feed Card Image ── */
+.diwar-img-thumb {
+    position: relative;
+    overflow: hidden;
+}
+.diwar-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-bottom: 1px solid var(--border-light);
+    transition: transform 0.3s ease;
+}
+.diwar-card:hover .diwar-img { transform: scale(1.03); }
+
+.diwar-img-count {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    backdrop-filter: blur(4px);
+}
+
+/* ── Card Content ── */
+.diwar-content { padding: 16px 18px 8px; }
+
+.diwar-title {
+    font-family: var(--font-heading-hi);
+    font-size: 1.1rem;
+    color: var(--text-main);
+    margin-bottom: 6px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.diwar-author {
+    font-size: 0.75rem;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.diwar-text {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ── Feed Card Actions (Like / Comment / Delete) ── */
+.diwar-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px 14px;
+    border-top: 1px solid var(--border-light);
+    margin-top: 6px;
+}
+
+.dw-card-like,
+.dw-card-comment,
+.dw-card-delete {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 5px 10px;
+    border-radius: 20px;
+    transition: background 0.2s, color 0.2s;
+}
+.dw-card-like:hover { background: rgba(211,47,47,0.07); color: #D32F2F; }
+.dw-card-comment:hover { background: rgba(106,134,156,0.1); color: var(--accent-blue); }
+.dw-card-delete:hover { background: rgba(211,47,47,0.07); color: #D32F2F; }
+.dw-card-like.liked { color: #D32F2F; }
+.dw-card-like.liked i { color: #D32F2F; }
+
+/* ═══════════════════════════════════════════════════════════
+   POST DETAIL MODAL
+   ═══════════════════════════════════════════════════════════ */
+.dw-post-modal {
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Carousel ── */
+.dw-carousel {
+    position: relative;
+    background: var(--bg-color);
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+    border-bottom: 1px solid var(--border-light);
+}
+.dw-carousel-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.dw-carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.45);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background 0.2s;
+    z-index: 5;
+    backdrop-filter: blur(4px);
+}
+.dw-carousel-btn:hover { background: rgba(0,0,0,0.7); }
+.dw-carousel-prev { left: 12px; }
+.dw-carousel-next { right: 12px; }
+
+.dw-carousel-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 5;
+}
+.carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.45);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+.carousel-dot.active {
+    background: #fff;
+    transform: scale(1.3);
+}
+
+/* ── Post Body ── */
+.dw-post-body { padding: 22px 24px 28px; }
+
+/* ── Author Row ── */
+.dw-author-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.dw-author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid var(--border-light);
+}
+.dw-author-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.dw-avatar-placeholder {
+    width: 100%; height: 100%;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+.dw-author-meta { flex: 1; min-width: 0; }
+.dw-author-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+.dw-author-detail {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* ── Follow Button ── */
+.dw-follow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+.dw-follow-btn:hover { background: var(--primary); color: #fff; }
+.dw-follow-btn.following {
+    background: var(--primary);
+    color: #fff;
+}
+.dw-follow-btn.following:hover {
+    background: transparent;
+    color: var(--primary);
+}
+
+/* ── Delete button in modal ── */
+.dw-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1.5px solid #D32F2F;
+    color: #D32F2F;
+    background: transparent;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.dw-delete-btn:hover { background: #D32F2F; color: #fff; }
+
+/* ── Post Title + Text ── */
+.dw-post-title {
+    font-family: var(--font-heading-hi);
+    font-size: 1.55rem;
+    color: var(--text-main);
+    margin-bottom: 12px;
+    line-height: 1.25;
+}
+.dw-post-text {
+    font-size: 0.93rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    white-space: pre-wrap;
+}
+
+/* ── Actions Row (Like / Comment count) ── */
+.dw-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 16px;
+}
+.dw-like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: background 0.2s, color 0.2s;
+}
+.dw-like-btn:hover { background: rgba(211,47,47,0.07); color: #D32F2F; }
+.dw-like-btn i { font-size: 1.1rem; }
+.dw-like-btn.liked { color: #D32F2F; }
+.dw-comment-count-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* ── Comments Section ── */
+.dw-comments-section { margin-top: 4px; }
+
+.dw-comment-list {
+    max-height: 220px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-right: 4px;
+}
+.dw-comment-list::-webkit-scrollbar { width: 4px; }
+.dw-comment-list::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 2px; }
+
+.dw-comment {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 6px;
+    align-items: baseline;
+    font-size: 0.84rem;
+    background: var(--bg-color);
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+.dw-comment-name {
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+.dw-comment-text { color: var(--text-main); }
+.dw-comment-time {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+.dw-no-comments {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    padding: 16px;
+}
+
+/* ── Comment Input ── */
+.dw-comment-input-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.dw-comment-input {
+    flex: 1;
+    border: 1.5px solid var(--border-light);
+    border-radius: 24px;
+    padding: 9px 16px;
+    font-size: 0.87rem;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: inherit;
+    background: var(--bg-color);
+    color: var(--text-main);
+}
+.dw-comment-input:focus { border-color: var(--primary); }
+.dw-comment-submit {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+.dw-comment-submit:hover { background: var(--primary-dark, #a0431a); }
+
+/* ── Write Story button in section header ── */
+#diwarWriteBtn {
+    margin-top: 16px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) { .diwar-grid { column-count: 2; } }
+@media (max-width: 600px)  {
+    .diwar-grid { column-count: 1; }
+    .dw-post-modal { border-radius: 16px; }
+    .dw-carousel { max-height: 280px; }
+    .dw-carousel-img { max-height: 280px; }
+}
